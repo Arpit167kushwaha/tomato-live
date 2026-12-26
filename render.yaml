@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: tomato-live-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENABLE_EVAL_HOOKS
+        value: "true"
+      - key: ENABLE_BATCHING
+        value: "true"
+      - key: ENABLE_SURGE
+        value: "true"
+      - key: ENABLE_RATE_LIMIT
+        value: "true"
+      - key: PAYMENT_WEBHOOK_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
